@@ -22,4 +22,49 @@
         </dependency>
     </dependencies>
 
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.5.1</version>
+
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>
+                                in.anish.ChaiOrderCli
+                            </mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+    <profiles>
+        <profile>
+            <id>dev</id>
+            <properties>
+                <app.environment>development</app.environment>
+            </properties>
+            <build>
+                <finalName>chai-order-cli-dev</finalName>
+            </build>
+        </profile>        <profile>
+            <id>prod</id>
+            <properties>
+                <app.environment>production</app.environment>
+            </properties>
+            <build>
+                <finalName>chai-order-cli-prod</finalName>
+            </build>
+        </profile>
+    </profiles>
 </project>
